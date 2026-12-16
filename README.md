@@ -24,22 +24,13 @@ The application aims to provide a simple interface for managing glucose readings
 - Daily and monthly statistical reports.
 - Highest, lowest, average, and total reading calculations.
 
-## Project Structure
 
-```text
-sweety-glucose-tracker/
-│
-├── client/          # React frontend
-│
-├── server/          # Node.js + Express backend
-│
-├── .gitignore
-└── README.md
-```
+## What I have done till now
+- I have designed Home Page where the user lands when they clicked the link to the website. Only front-end part is done.
+- I have added many folders under client and seperated css files (client/src/styles) & jsx files(client/src/pages) and put everything in appropriate folder.
+- I have added navbar and footer and put inside client/src/component/layout.
 
-## Project Status
 
-Currently in the initial project setup stage. Frontend and backend initialization are in progress.
 
 ---
 
