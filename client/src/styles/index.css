@@ -1,0 +1,48 @@
+:root {
+  font-family: Inter, Arial, sans-serif;
+
+  color: #173B52;
+  background: #F5F8FA;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --color-navy: #173B52;
+  --color-teal: #239B8E;
+  --color-teal-dark: #197D73;
+  --color-surface: #F4F8FA;
+  --color-mint: #E5F1EF;
+  --color-muted: #657985;
+  --color-border: #DCE5E9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}

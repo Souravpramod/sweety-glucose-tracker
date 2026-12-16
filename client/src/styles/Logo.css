@@ -1,0 +1,21 @@
+.sweety-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  color: var(--color-teal);
+}
+
+.sweety-logo__icon {
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+}
+
+.sweety-logo__text {
+  color: var(--color-navy);
+  font-size: clamp(3.5rem, 8vw, 5.5rem);
+  font-weight: 750;
+  letter-spacing: -3px;
+  line-height: 1;
+}
