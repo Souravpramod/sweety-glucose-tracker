@@ -36,7 +36,9 @@ The application aims to provide a simple interface for managing glucose readings
 - For User Interface I have created Responsive Sidebar
 - I have updated App.jsx as I have added User Layout and AccountLayout is renamed as AuthLayout
 - I have changed Some Routes in both Signup and Login.
-
+- I have initialised app.js and server.js inside server.
+- I have added environments and saved in .env file
+- Established a connection to Neon PostgreSQL using the pg package through config/db.js.
 
 
 ---
