@@ -39,6 +39,12 @@ The application aims to provide a simple interface for managing glucose readings
 - I have initialised app.js and server.js inside server.
 - I have added environments and saved in .env file
 - Established a connection to Neon PostgreSQL using the pg package through config/db.js.
+- Created the users table in neon PostgreSQL
+- Created userModel.js for  user related database operations.
+- Configured Express sessions with PostgreSQL-backed session storage using connect-pg-simple.
+- I have implemented signup and login functionality from the backend with bcrypt password hashing as per the given problem.
+- Added Authentication routes for signup,login and logout.
+- Tested the flow using Postman.
 
 
 ---
