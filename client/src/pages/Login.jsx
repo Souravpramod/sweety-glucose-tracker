@@ -35,10 +35,11 @@ function Login() {
             />
           </div>
 
+        <Link to="/dashboard">
           <button type="button" className="auth-button">
             Login
           </button>
-
+        </Link>
         </form>
 
         <div className="auth-card__footer">
