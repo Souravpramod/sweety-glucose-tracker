@@ -32,6 +32,10 @@ The application aims to provide a simple interface for managing glucose readings
 - I have added signup and login pages and their combined css.
 - Also I modified my App.jsx to create an Account layout which defines the layout of a page using Outlet to share Navbar and Footer across the pages. 
 - Also I added React Route for both signup and Login through App.jsx.
+- I have created the Front-end for Dashboard(User Interface) .
+- For User Interface I have created Responsive Sidebar
+- I have updated App.jsx as I have added User Layout and AccountLayout is renamed as AuthLayout
+- I have changed Some Routes in both Signup and Login.
 
 
 

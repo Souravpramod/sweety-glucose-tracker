@@ -1,13 +1,33 @@
 import { BrowserRouter, Routes, Route, Outlet } from 'react-router-dom';
 import Navbar from './components/Layout/Navbar.jsx';
 import Footer from './components/layout/Footer.jsx';
+import Sidebar from './components/layout/Sidebar.jsx';
+import Dashboard from './pages/User/Dashboard.jsx';
 import Home from './pages/Home.jsx';
 import Signup from './pages/Signup.jsx';
 import Login from './pages/Login.jsx';
 import './styles/App.css';
+import './styles/UserLayout.css'
 
 
-function AccountLayout(){
+function UserLayout(){
+  return(
+    <div className='user-layout'>
+      <Navbar showLogout/>
+
+      <div className='user-layout__body'>
+        <Sidebar/>
+        <main className='user-layout__main'>
+          <Outlet />
+        </main>
+      </div>
+
+    </div>
+  )
+}
+
+
+function AuthLayout(){
   return(
     <div className="page-layout">
       <Navbar />
@@ -26,11 +46,14 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route element={<AccountLayout/>}>
+        <Route element={<AuthLayout/>}>
           <Route path='/signup' element={<Signup/>}/>
           <Route path='/login' element={<Login/>}/>
-
-        </Route>
+          </Route>
+          <Route element={<UserLayout/>}>
+          <Route path='/dashboard' element={<Dashboard/>}/>
+          </Route>
+        
       </Routes>
     </BrowserRouter>
   );

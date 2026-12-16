@@ -47,10 +47,23 @@ function Signup() {
             />
           </div>
 
+          <div className="auth-form__group">
+            <label htmlFor="confirm-password">Re-Enter Password</label>
+            <input
+              type="password"
+              id="confirm-password"
+              name="confirm-password"
+              placeholder="Confirm the password"
+              autoComplete="password-confirmed"
+            />
+          </div>
+
+
+            <Link to="/dashboard">
           <button type="button" className="auth-button">
             Create account
           </button>
-
+            </Link>
         </form>
 
         <div className="auth-card__footer">

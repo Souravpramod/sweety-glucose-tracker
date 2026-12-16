@@ -1,0 +1,29 @@
+
+.user-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+}
+
+.user-layout__body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.user-layout__main {
+  flex: 1;
+  min-width: 0;
+  padding: 42px;
+}
+
+@media (max-width: 768px) {
+  .user-layout__body {
+    flex-direction: column;
+  }
+
+  .user-layout__main {
+    padding: 28px 20px;
+  }
+}
