@@ -51,6 +51,11 @@ The application aims to provide a simple interface for managing glucose readings
 - Enabled session restoration
 - Integrated Logout functionality with server-side session destruction.
 - Implemented automatic redirection based on authentication status.
-
+- Implemented backend APIs to add, view, edit and delete glucose readings.
+- Created a table for storing readings at Postgresql
+- Added backend validation for glucose values, dates and time slots
+- Designed in a way that one reading per time slot and a maximum of four readings per day
+- Integrated frontend CRUD operations with backend APIs.
+- Created a dedicated Readings page to manage glucose records and updated sidebar
 ---
 

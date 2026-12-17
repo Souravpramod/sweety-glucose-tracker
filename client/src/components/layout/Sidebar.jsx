@@ -22,13 +22,23 @@ function Sidebar() {
           <span>Dashboard</span>
         </NavLink>
 
-        <span
-          className="sidebar__link sidebar__link--disabled"
-          aria-disabled="true"
-        >
+        <NavLink
+          to="/readings"
+          className={({ isActive }) =>
+              `sidebar__link ${isActive ? 'sidebar__link--active' : ''}`
+          }
+         >
           <span className="sidebar__link-icon">▤</span>
           <span>Readings</span>
-        </span>
+      </NavLink>
+
+      <span
+        className="sidebar__link sidebar__link--disabled"
+        aria-disabled="true"
+      >
+        <span className="sidebar__link-icon">▥</span>
+        <span>Reports</span>
+    </span>
       </nav>
     </aside>
   );
