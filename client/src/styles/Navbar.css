@@ -5,7 +5,8 @@
 }
 
 .navbar__container {
-  width: min(1120px, calc(100% - 48px));
+  width: calc(100% - 48px);
+  max-width: 1500px;
   min-height: 76px;
   margin: 0 auto;
 

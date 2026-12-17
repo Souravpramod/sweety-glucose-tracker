@@ -19,7 +19,7 @@ function Sidebar() {
           }
         >
           <span className="sidebar__link-icon">⌂</span>
-          <span>Dashboard</span>
+          <span>Getting Started</span>
         </NavLink>
 
         <NavLink

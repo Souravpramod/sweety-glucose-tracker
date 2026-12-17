@@ -5,7 +5,7 @@ import Navbar from './components/Layout/Navbar.jsx';
 import Dashboard from './pages/User/Dashboard.jsx';
 import Readings from './pages/User/Readings.jsx';
 import Reports from './pages/User/Reports.jsx';
-import Home from './pages/Home.jsx';
+import HomeRoute from './components/auth/HomeRoute.jsx';
 import Signup from './pages/Signup.jsx';
 import Login from './pages/Login.jsx';
 import './styles/App.css';
@@ -52,7 +52,7 @@ function App() {
     <BrowserRouter>
       
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<HomeRoute />} />
         <Route element={<GuestRoute/>}>
         <Route element={<AuthLayout/>}>
           <Route path='/signup' element={<Signup/>}/>
