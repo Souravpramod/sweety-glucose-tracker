@@ -3,6 +3,7 @@ import Footer from './components/layout/Footer.jsx';
 import Sidebar from './components/layout/Sidebar.jsx';
 import Navbar from './components/Layout/Navbar.jsx';
 import Dashboard from './pages/User/Dashboard.jsx';
+import Readings from './pages/User/Readings.jsx';
 import Home from './pages/Home.jsx';
 import Signup from './pages/Signup.jsx';
 import Login from './pages/Login.jsx';
@@ -61,6 +62,7 @@ function App() {
           <Route element={<ProtectedRoute />}>
           <Route element={<UserLayout/>}>
           <Route path='/dashboard' element={<Dashboard/>}/>
+          <Route path="/readings" element={<Readings />} />
           </Route>
           </Route>
         
