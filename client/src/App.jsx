@@ -4,6 +4,7 @@ import Sidebar from './components/layout/Sidebar.jsx';
 import Navbar from './components/Layout/Navbar.jsx';
 import Dashboard from './pages/User/Dashboard.jsx';
 import Readings from './pages/User/Readings.jsx';
+import Reports from './pages/User/Reports.jsx';
 import Home from './pages/Home.jsx';
 import Signup from './pages/Signup.jsx';
 import Login from './pages/Login.jsx';
@@ -63,6 +64,7 @@ function App() {
           <Route element={<UserLayout/>}>
           <Route path='/dashboard' element={<Dashboard/>}/>
           <Route path="/readings" element={<Readings />} />
+          <Route path="/reports" element={<Reports />} />
           </Route>
           </Route>
         
