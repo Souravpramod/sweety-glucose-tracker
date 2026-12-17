@@ -67,5 +67,8 @@ The application aims to provide a simple interface for managing glucose readings
 - Displayed daily, month-to-date and previous-month statistics.
 - Displayed highest, lowest, average and total reading count.
 - Integrated Reports into the protected application layout and sidebar.
+- Redesigned the dashboard and decided to use as Getting started window
+- removed front end pop ups of signup and login
+
 ---
 
