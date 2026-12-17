@@ -1,13 +1,16 @@
 import { BrowserRouter, Routes, Route, Outlet } from 'react-router-dom';
-import Navbar from './components/Layout/Navbar.jsx';
 import Footer from './components/layout/Footer.jsx';
 import Sidebar from './components/layout/Sidebar.jsx';
+import Navbar from './components/Layout/Navbar.jsx';
 import Dashboard from './pages/User/Dashboard.jsx';
 import Home from './pages/Home.jsx';
 import Signup from './pages/Signup.jsx';
 import Login from './pages/Login.jsx';
 import './styles/App.css';
 import './styles/UserLayout.css'
+import { AuthProvider } from './context/AuthContext.jsx';
+import ProtectedRoute from './components/auth/ProtectedRoute.jsx';
+import GuestRoute from './components/auth/GuestRoute.jsx';
 
 
 function UserLayout(){
@@ -43,19 +46,27 @@ function AuthLayout(){
 
 function App() {
   return (
+    <AuthProvider>
     <BrowserRouter>
+      
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route element={<GuestRoute/>}>
         <Route element={<AuthLayout/>}>
           <Route path='/signup' element={<Signup/>}/>
           <Route path='/login' element={<Login/>}/>
           </Route>
+          </Route>
+
+          <Route element={<ProtectedRoute />}>
           <Route element={<UserLayout/>}>
           <Route path='/dashboard' element={<Dashboard/>}/>
+          </Route>
           </Route>
         
       </Routes>
     </BrowserRouter>
+    </AuthProvider>
   );
 }
 

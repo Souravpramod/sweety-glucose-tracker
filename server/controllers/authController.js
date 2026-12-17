@@ -1,10 +1,34 @@
 
 import bcrypt from 'bcrypt';
-
+import { findUserById } from '../models/userModel.js';
 import {
   createUser,
   findUserByEmail,
 } from '../models/userModel.js';
+
+
+export async function getMe(req, res) {
+  const user = await findUserById(req.session.user.id);
+
+  if (!user) {
+    req.session.destroy(() => {});
+
+    return res.status(401).json({
+      success: false,
+      message: 'User account not found.',
+    });
+  }
+
+  return res.status(200).json({
+    success: true,
+    user: {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+    },
+  });
+}
+
 
 
 function regenerateSession(req) {
