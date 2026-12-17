@@ -62,5 +62,10 @@ The application aims to provide a simple interface for managing glucose readings
 - Calculated highest, lowest, average and total number of readings.
 - Added individual reading details with time slots in the daily report and date-range handling based on the selected report date.
 - Ensured autherised person can only view their readings. 
+- Created a dedicated Reports page.
+- Integrated the frontend with the backend Reports API.
+- Displayed daily, month-to-date and previous-month statistics.
+- Displayed highest, lowest, average and total reading count.
+- Integrated Reports into the protected application layout and sidebar.
 ---
 

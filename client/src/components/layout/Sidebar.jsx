@@ -1,6 +1,6 @@
 
 import { NavLink } from 'react-router-dom';
-import SweetyLogo from '../SweetyLogo';
+
 import '../../styles/Sidebar.css';
 
 function Sidebar() {
@@ -32,13 +32,15 @@ function Sidebar() {
           <span>Readings</span>
       </NavLink>
 
-      <span
-        className="sidebar__link sidebar__link--disabled"
-        aria-disabled="true"
-      >
+      <NavLink
+        to="/reports"
+        className={({ isActive }) =>
+            `sidebar__link ${isActive ? 'sidebar__link--active' : ''}`
+         }
+       >
         <span className="sidebar__link-icon">▥</span>
         <span>Reports</span>
-    </span>
+    </NavLink>
       </nav>
     </aside>
   );
