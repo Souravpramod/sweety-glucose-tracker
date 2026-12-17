@@ -6,6 +6,7 @@ import errorMiddleware from './middlewares/errorMiddleware.js';
 import sessionMiddleware from './sessions/sessionConfig.js';
 import authRoutes from './routes/authRoutes.js';
 import readingRoutes from './routes/readingRoutes.js';
+import reportRoutes from './routes/reportRoutes.js';
 
 const app = express();
 
@@ -25,6 +26,8 @@ app.use(sessionMiddleware);
 app.use('/api/auth',authRoutes);
 
 app.use('/api/readings', readingRoutes);
+
+app.use('/api/reports', reportRoutes);
 
 app.get('/api/health', (req, res) => {
   res.status(200).json({

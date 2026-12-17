@@ -57,5 +57,10 @@ The application aims to provide a simple interface for managing glucose readings
 - Designed in a way that one reading per time slot and a maximum of four readings per day
 - Integrated frontend CRUD operations with backend APIs.
 - Created a dedicated Readings page to manage glucose records and updated sidebar
+- Implemented Backend for Reports  to generate glucose reports.
+- Added daily, month-to-date and previous-month report calculations
+- Calculated highest, lowest, average and total number of readings.
+- Added individual reading details with time slots in the daily report and date-range handling based on the selected report date.
+- Ensured autherised person can only view their readings. 
 ---
 
