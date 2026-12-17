@@ -5,6 +5,8 @@ import 'dotenv/config';
 import errorMiddleware from './middlewares/errorMiddleware.js';
 import sessionMiddleware from './sessions/sessionConfig.js';
 import authRoutes from './routes/authRoutes.js';
+import readingRoutes from './routes/readingRoutes.js';
+
 const app = express();
 
 
@@ -21,6 +23,8 @@ app.use(express.json());
 app.use(sessionMiddleware);
 
 app.use('/api/auth',authRoutes);
+
+app.use('/api/readings', readingRoutes);
 
 app.get('/api/health', (req, res) => {
   res.status(200).json({
