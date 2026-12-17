@@ -45,7 +45,12 @@ The application aims to provide a simple interface for managing glucose readings
 - I have implemented signup and login functionality from the backend with bcrypt password hashing as per the given problem.
 - Added Authentication routes for signup,login and logout.
 - Tested the flow using Postman.
-
+- Integrated React Signup and Login forms with the Express authentication APIs.
+- Implemented frontend form validation and error handling
+- Connected the frontend to the backend using Fetch API 
+- Enabled session restoration
+- Integrated Logout functionality with server-side session destruction.
+- Implemented automatic redirection based on authentication status.
 
 ---
 

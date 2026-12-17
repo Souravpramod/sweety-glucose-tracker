@@ -1,7 +1,52 @@
-import { Link } from "react-router-dom";
+import { Link,useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { useAuth } from "../context/AuthContext";
 import "../styles/Auth.css"
 
+
 function Login() {
+
+  const navigate = useNavigate();
+  const { login } = useAuth();
+
+  const [formData, setFormData] = useState({
+    email: '',
+    password: '',
+  });
+
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  function handleChange(event) {
+    const { name, value } = event.target;
+
+    setFormData((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
+  }
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    setError('');
+
+    if (!formData.email.trim() || !formData.password) {
+      setError('Please enter your email and password.');
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      await login(formData);
+      navigate('/dashboard', { replace: true });
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return (
     <main className="auth-page">
       <section className="auth-card">
@@ -11,7 +56,7 @@ function Login() {
           <p>Log in to access your personal glucose tracker.</p>
         </div>
 
-        <form className="auth-form">
+        <form className="auth-form" onSubmit={handleSubmit}>
 
           <div className="auth-form__group">
             <label htmlFor="email">Email address</label>
@@ -21,6 +66,9 @@ function Login() {
               name="email"
               placeholder="Enter your email"
               autoComplete="email"
+              value={formData.email}
+              onChange={handleChange}
+              required
             />
           </div>
 
@@ -32,14 +80,26 @@ function Login() {
               name="password"
               placeholder="Enter your password"
               autoComplete="current-password"
+              value={formData.password}
+              onChange={handleChange}
+              required
             />
           </div>
 
-        <Link to="/dashboard">
-          <button type="button" className="auth-button">
-            Login
+        {error && (
+            <p className="auth-error" role="alert">
+              {error}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            className="auth-button"
+            disabled={loading}
+          >
+            {loading ? 'Logging in...' : 'Login'}
           </button>
-        </Link>
+
         </form>
 
         <div className="auth-card__footer">

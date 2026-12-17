@@ -138,3 +138,21 @@
     font-size: 1.55rem;
   }
 }
+
+
+.auth-error {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #e5b9b9;
+  border-radius: 8px;
+  background: #fff3f3;
+  color: #a52a2a;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.auth-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
