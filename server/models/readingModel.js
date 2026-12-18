@@ -103,8 +103,11 @@ export async function createReading(userId, readingData) {
 }
 
 
-export async function getReadingsByUser(userId) {
-    const result = await pool.query(
+export async function getReadingsByUser(userId, page, limit) {
+    const offset = (page - 1) * limit;
+
+    
+    const readingsResult = await pool.query(
         `SELECT *
          FROM readings
          WHERE user_id = $1
@@ -114,11 +117,23 @@ export async function getReadingsByUser(userId) {
              WHEN 'after_breakfast' THEN 2
              WHEN 'after_lunch' THEN 3
              WHEN 'after_dinner' THEN 4
-         END ASC`,
+         END ASC
+         LIMIT $2 OFFSET $3`,
+        [userId, limit, offset]
+    );
+
+    
+    const countResult = await pool.query(
+        `SELECT COUNT(*) AS total
+         FROM readings
+         WHERE user_id = $1`,
         [userId]
     );
 
-    return result.rows;
+    return {
+        readings: readingsResult.rows,
+        total: Number(countResult.rows[0].total),
+    };
 }
 
 

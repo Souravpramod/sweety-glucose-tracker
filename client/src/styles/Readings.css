@@ -252,6 +252,28 @@
     font-size: 14px;
 }
 
+.readings-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
+}
+
+.readings-pagination__info {
+    color: var(--color-navy);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.readings-pagination button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
 @media (max-width: 800px) {
     .reading-form {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -281,3 +303,4 @@
         flex-wrap: wrap;
     }
 }
+
