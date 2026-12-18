@@ -221,6 +221,56 @@ http://localhost:5173
 
 Open that URL in your browser.
 
+---
+
+## Testing
+
+The backend includes unit tests using Node.js's built-in test runner.
+
+### Run the Tests
+
+1. Open a terminal in the project root.
+2. Navigate to the backend directory:
+
+   ```bash
+   cd server
+   ```
+
+3. Run the test suite:
+
+   ```bash
+   npm test
+   ```
+
+### Test Coverage
+
+The tests cover the following areas:
+
+- Valid and invalid glucose readings.
+- Required reading fields.
+- Reading date validation, including invalid and future dates.
+- Valid and invalid time slots.
+- Glucose values between 40 and 600 mg/dL.
+- Rejection of decimal and empty glucose values.
+- Minimum and maximum glucose value boundaries.
+- Conversion of numeric strings into numbers.
+- Reading ID validation, including PostgreSQL BIGINT limits.
+
+### Test File Structure
+
+```text
+server/
+└── tests/
+    └── readingValidation.test.js
+```
+
+### Test Results
+
+After running `npm test`, the terminal displays the individual test results, including the total number of tests passed and failed.
+
+---
+
+
 ## What I have done till now
 
 The work is organized into phases. Each phase corresponds to its Git feature branch.
@@ -375,3 +425,4 @@ I would configure Compose to poll `pg_isready` until PostgreSQL accepts connecti
 Then the App connects and serves. Running `docker compose down` would stop and remove the containers while keeping `pgdata` intact, while `docker compose down -v` would also delete the volume and reset the database to a clean slate.
 
 ---
+
