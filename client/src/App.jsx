@@ -10,6 +10,7 @@ import Signup from './pages/Signup.jsx';
 import Login from './pages/Login.jsx';
 import './styles/App.css';
 import './styles/UserLayout.css'
+import Statistics from './pages/User/Statistics.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import ProtectedRoute from './components/auth/ProtectedRoute.jsx';
 import GuestRoute from './components/auth/GuestRoute.jsx';
@@ -65,6 +66,7 @@ function App() {
           <Route path='/dashboard' element={<Dashboard/>}/>
           <Route path="/readings" element={<Readings />} />
           <Route path="/reports" element={<Reports />} />
+          <Route path='/statistics' element={<Statistics />} />
           </Route>
           </Route>
         

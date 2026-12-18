@@ -69,6 +69,8 @@ The application aims to provide a simple interface for managing glucose readings
 - Integrated Reports into the protected application layout and sidebar.
 - Redesigned the dashboard and decided to use as Getting started window
 - removed front end pop ups of signup and login
+- Implemented Pagination
+- Implemented charts
 
 ---
 
