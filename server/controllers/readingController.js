@@ -52,7 +52,7 @@ function isValidDate(dateString) {
     );
 }
 
-function validateReading(body) {
+export function validateReading(body) {
     const { reading_date, time_slot, value } = body || {};
 
     if (!reading_date) {
@@ -117,7 +117,7 @@ function validateReading(body) {
     };
 }
 
-function isValidId(id) {
+export function isValidId(id) {
     const maxBigInt = '9223372036854775807';
 
     if (!/^[1-9]\d*$/.test(id)) return false;
