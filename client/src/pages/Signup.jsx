@@ -30,20 +30,90 @@ function Signup() {
     }));
   }
 
-  async function handleSubmit(event) {
-  event.preventDefault();
-  setError('');
-  setLoading(true);
+  
 
-  try {
-    await signup(formData);
-    navigate('/dashboard', { replace: true });
-  } catch (error) {
-    setError(error.message);
-  } finally {
-    setLoading(false);
-  }
+async function handleSubmit(event) {
+    event.preventDefault();
+    setError('');
+
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const password = formData.password;
+    const confirmPassword = formData.confirmPassword;
+
+    // 1. Check each required field separately.
+    if (!name) {
+        setError('Name is required.');
+        return;
+    }
+
+    if (!email) {
+        setError('Email address is required.');
+        return;
+    }
+
+    if (!password.trim()) {
+        setError('Password is required.');
+        return;
+    }
+
+    if (!confirmPassword.trim()) {
+        setError('Please confirm your password.');
+        return;
+    }
+
+    
+    if (password.length < 8 || password.length > 10) {
+        setError('Password must be between 8 and 10 characters.');
+        return;
+    }
+
+   
+    if (!/[A-Z]/.test(password)) {
+        setError('Password must contain at least one uppercase letter.');
+        return;
+    }
+
+   
+    if (!/[0-9]/.test(password)) {
+        setError('Password must contain at least one number.');
+        return;
+    }
+
+   
+    if (!/@/.test(password)) {
+        setError('Password must contain the @ symbol.');
+        return;
+    }
+
+    
+    if (password !== confirmPassword) {
+        setError('Passwords do not match.');
+        return;
+    }
+
+   
+    setLoading(true);
+
+    try {
+        await signup({
+            name,
+            email,
+            password,
+            confirmPassword,
+        });
+
+        navigate('/dashboard', { replace: true });
+
+    } catch (error) {
+        setError(error.message || 'Unable to create account.');
+
+    } finally {
+        setLoading(false);
+    }
 }
+
+
 
   return (
     <main className="auth-page">
@@ -57,6 +127,10 @@ function Signup() {
         <form className="auth-form" onSubmit={handleSubmit} noValidate>
 
           <div className="auth-form__group">
+            <p className="auth-hint">
+              8–10 characters, including one uppercase letter,
+              one number and the @ symbol.
+          </p>
             <label htmlFor="name">Full name</label>
             <input
               type="text"
@@ -96,6 +170,7 @@ function Signup() {
               autoComplete="new-password"
               value={formData.password}
               onChange={handleChange}
+              required
             />
 
             <button
@@ -136,6 +211,7 @@ function Signup() {
               autoComplete="new-password"
               value={formData.confirmPassword}
               onChange={handleChange}
+              required
             />
 
             <button
