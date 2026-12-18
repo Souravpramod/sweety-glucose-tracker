@@ -270,6 +270,65 @@ After running `npm test`, the terminal displays the individual test results, inc
 
 ---
 
+---
+
+## Seeding Demo Data
+
+Sweety includes a seed script to create a demo user and populate the database with sample glucose readings.
+
+### 1. Configure the Environment
+
+Make sure your `server/.env` file contains the correct Neon PostgreSQL connection string and other required environment variables.
+
+### 2. Run the Seed Script
+
+Open a terminal in the project root and execute:
+
+```bash
+cd server
+npm run seed
+```
+
+The script will create the demo user if it does not already exist and add sample readings for the last 7 days (4 readings per day).
+
+### 3. Demo Login Credentials
+
+Use the following credentials to log in to the application:
+
+| Field | Value |
+|---|---|
+| Email | `demo@sweety.test` |
+| Password | `Sweety@12` |
+
+### 4. Run the Application
+
+After seeding the database, start the backend and frontend in separate terminals:
+
+**Backend:**
+
+```bash
+cd server
+npm run dev
+```
+
+**Frontend:**
+
+```bash
+cd client
+npm run dev
+```
+
+Open `http://localhost:5173` and log in using the demo credentials.
+
+### Notes
+
+- The seed script uses bcrypt to hash the demo user's password.
+- Sample glucose readings are fictional and intended only for demonstration.
+- The script can be run multiple times without duplicating the same user/date/time-slot records.
+- The script updates existing demo readings when run again.
+- Do not use the demo credentials in a production environment.
+
+---
 
 ## What I have done till now
 
