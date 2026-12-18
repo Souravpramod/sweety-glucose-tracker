@@ -41,6 +41,16 @@ function Sidebar() {
         <span className="sidebar__link-icon">▥</span>
         <span>Reports</span>
     </NavLink>
+
+      <NavLink
+      to="/statistics"
+      className={({ isActive }) =>
+          `sidebar__link ${isActive ? 'sidebar__link--active' : ''}`
+      }
+      >
+      <span className="sidebar__link-icon">▥</span>
+      <span>Statistics</span>
+  </NavLink>
       </nav>
     </aside>
   );
