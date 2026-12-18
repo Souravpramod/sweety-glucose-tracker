@@ -185,12 +185,45 @@ export async function getAllReadings(req, res) {
     try {
         const userId = req.session.user.id;
 
-        const readings = await getReadingsByUser(userId);
+        
+        const page = Number(req.query.page) || 1;
+        const limit = Number(req.query.limit) || 20;
+
+        
+        if (
+            !Number.isInteger(page) ||
+            !Number.isInteger(limit) ||
+            page < 1 ||
+            limit < 1 ||
+            limit > 100
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: 'Invalid pagination parameters.',
+            });
+        }
+
+        
+        const result = await getReadingsByUser(
+            userId,
+            page,
+            limit
+        );
+
+        const totalPages = Math.ceil(result.total / limit);
 
         return res.status(200).json({
             success: true,
-            count: readings.length,
-            readings,
+            readings: result.readings,
+
+            pagination: {
+                page,
+                limit,
+                total: result.total,
+                totalPages,
+                hasNextPage: page < totalPages,
+                hasPreviousPage: page > 1,
+            },
         });
 
     } catch (error) {

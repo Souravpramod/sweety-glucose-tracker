@@ -41,10 +41,24 @@ async function readingRequest(endpoint, options = {}) {
 }
 
 
-export function fetchReadings() {
-    return readingRequest('', {
-        method: 'GET',
-    });
+export async function fetchReadings(page = 1, limit = 20) {
+    const response = await fetch(
+        `${API_URL}/readings?page=${page}&limit=${limit}`,
+        {
+            method: 'GET',
+            credentials: 'include',
+        }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            data.message || 'Unable to fetch readings.'
+        );
+    }
+
+    return data;
 }
 
 

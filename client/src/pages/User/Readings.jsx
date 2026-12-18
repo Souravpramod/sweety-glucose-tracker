@@ -21,6 +21,15 @@ function Readings() {
     const [readings, setReadings] = useState([]);
     const [loading, setLoading] = useState(true);
     const [submitting, setSubmitting] = useState(false);
+    const [currentPage, setCurrentPage] = useState(1);
+    const [pagination, setPagination] = useState({
+        page: 1,
+        limit: 20,
+        total: 0,
+        totalPages: 0,
+        hasNextPage: false,
+        hasPreviousPage: false,
+    });
 
     const [editingId, setEditingId] = useState(null);
     const [confirmDeleteId, setConfirmDeleteId] = useState(null);
@@ -34,10 +43,23 @@ function Readings() {
     });
 
     
-    const loadReadings = useCallback(async () => {
-        try {
-            const data = await fetchReadings();
-            setReadings(data.readings || []);
+    const loadReadings = useCallback(async (page = currentPage) => {
+    try {
+        setLoading(true);
+        const data = await fetchReadings(page, 20);
+
+        setReadings(data.readings || []);
+        setPagination(data.pagination);
+
+       
+        if (
+            data.readings.length === 0 &&
+            page > 1 &&
+            page > data.pagination.totalPages
+        ) {
+            setCurrentPage(data.pagination.totalPages || 1);
+        }
+
         } catch (error) {
             setNotification({
                 type: 'error',
@@ -46,12 +68,23 @@ function Readings() {
         } finally {
             setLoading(false);
         }
-    }, []);
+    }, [currentPage]);
 
     useEffect(() => {
         loadReadings();
     }, [loadReadings]);
 
+    function handleNextPage() {
+        if (pagination.hasNextPage) {
+            setCurrentPage((previous) => previous + 1);
+        }
+    }
+
+    function handlePreviousPage() {
+        if (pagination.hasPreviousPage) {
+            setCurrentPage((previous) => previous - 1);
+        }
+    }
     
     function handleChange(event) {
         const { name, value } = event.target;
@@ -333,7 +366,7 @@ function Readings() {
                     <div>
                         <h2>Your Readings</h2>
                         <p>
-                            {readings.length} reading(s) recorded
+                            {pagination.total} reading(s) recorded
                         </p>
                     </div>
                 </div>
@@ -434,6 +467,34 @@ function Readings() {
                                 ))}
                             </tbody>
                         </table>
+                    </div>
+                )}
+
+                {!loading && pagination.totalPages > 1 && (
+                    <div className="readings-pagination">
+
+                        <button
+                            type="button"
+                            className="reading-button reading-button--secondary"
+                            onClick={handlePreviousPage}
+                            disabled={!pagination.hasPreviousPage}
+                        >
+                            Previous
+                        </button>
+
+                        <span className="readings-pagination__info">
+                            Page {pagination.page} of {pagination.totalPages}
+                        </span>
+
+                        <button
+                            type="button"
+                            className="reading-button reading-button--secondary"
+                            onClick={handleNextPage}
+                            disabled={!pagination.hasNextPage}
+                        >
+                            Next
+                        </button>
+
                     </div>
                 )}
 
